@@ -6,6 +6,8 @@ const all = await getCollection("schedule");
 
 // 過去分は削除せずコンテンツとして残し続け、表示側で開催日により
 // 未来分のみに絞り込む（玉置優里HPの設計方針: データは全件保持、表示は自動フィルタ）。
+// 静的サイトなのでここでの絞り込みはビルドした日が基準になる。CMSの更新がしばらくないと
+// 過ぎた公演が残るため、ページ下部のスクリプトで閲覧した日を基準にもう一度絞り込む。
 const today = new Date();
 today.setHours(0, 0, 0, 0);
 
@@ -13,7 +15,7 @@ const upcoming = all
   .filter((entry) => entry.data.date >= today)
   .sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf());
 
-// E2Eテストが開催日を読むための属性（YYYY-MM-DD、ビルドしたマシンのタイムゾーン）
+// 開催日（YYYY-MM-DD、ビルドしたマシンのタイムゾーン）。ブラウザ側の絞り込みとE2Eが読む
 const toDateAttr = (d: Date) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
@@ -22,24 +24,40 @@ const formatDate = (d: Date) =>
 ---
 
 <BaseLayout title="スケジュール">
-  {upcoming.length === 0 ? (
-    <div class="box">
-      <p>現在、公開予定のスケジュールはありません。</p>
-    </div>
-  ) : (
-    upcoming.map((entry) => (
-      <div class="box" data-schedule-date={toDateAttr(entry.data.date)}>
+  <div class="box" id="schedule-empty" hidden={upcoming.length > 0}>
+    <p>現在、公開予定のスケジュールはありません。</p>
+  </div>
+  {upcoming.map((entry) => (
+    <div class="box" data-schedule-date={toDateAttr(entry.data.date)}>
+      <p>
+        <strong>{formatDate(entry.data.date)}</strong> — {entry.data.venue}
+      </p>
+      <p>{entry.data.title}</p>
+      {entry.data.note && <p class="schedule-note">{entry.data.note}</p>}
+      {entry.data.url && (
         <p>
-          <strong>{formatDate(entry.data.date)}</strong> — {entry.data.venue}
+          <a href={entry.data.url}>詳細・チケット情報</a>
         </p>
-        <p>{entry.data.title}</p>
-        {entry.data.note && <p class="schedule-note">{entry.data.note}</p>}
-        {entry.data.url && (
-          <p>
-            <a href={entry.data.url}>詳細・チケット情報</a>
-          </p>
-        )}
-      </div>
-    ))
-  )}
+      )}
+    </div>
+  ))}
 </BaseLayout>
+
+<script>
+  // 閲覧した日より前の公演を隠す。JSが無効ならビルド時点の絞り込み結果がそのまま表示される。
+  const now = new Date();
+  const today = [
+    now.getFullYear(),
+    String(now.getMonth() + 1).padStart(2, "0"),
+    String(now.getDate()).padStart(2, "0"),
+  ].join("-");
+
+  const items = document.querySelectorAll<HTMLElement>("[data-schedule-date]");
+  let visible = 0;
+  for (const item of items) {
+    const isPast = (item.dataset.scheduleDate ?? "") < today;
+    item.hidden = isPast;
+    if (!isPast) visible++;
+  }
+  document.getElementById("schedule-empty")!.hidden = visible > 0;
+</script>
