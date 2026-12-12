@@ -13,6 +13,10 @@ const upcoming = all
   .filter((entry) => entry.data.date >= today)
   .sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf());
 
+// E2Eテストが開催日を読むための属性（YYYY-MM-DD、ビルドしたマシンのタイムゾーン）
+const toDateAttr = (d: Date) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+
 const formatDate = (d: Date) =>
   d.toLocaleDateString("ja-JP", { year: "numeric", month: "long", day: "numeric" });
 ---
@@ -24,7 +28,7 @@ const formatDate = (d: Date) =>
     </div>
   ) : (
     upcoming.map((entry) => (
-      <div class="box">
+      <div class="box" data-schedule-date={toDateAttr(entry.data.date)}>
         <p>
           <strong>{formatDate(entry.data.date)}</strong> — {entry.data.venue}
         </p>

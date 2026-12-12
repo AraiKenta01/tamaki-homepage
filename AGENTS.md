@@ -84,8 +84,15 @@ Orcaのsetup（`npm ci && npx wrangler types`）とCIでは自動で生成され
   （`.claude/settings.json` でdeny済み）。
 - **公開サイトなので品質を優先する。** 検証は3層:
   1. Claude Code hooks（`.claude/settings.json`）— 編集したファイルにPrettier、終了時に変更があれば `npm run check`。
-  2. `npm run verify` — 型生成・format・lint・型チェック・ビルド。PRを出す前に必ず通す。
-  3. CI（GitHub Actions）— PRごとに `npm run verify` を実行。`main`のルールセットでCI合格をマージ条件にする。
+  2. `npm run verify` — 型生成・format・lint・型チェック・ビルド・E2E。PRを出す前に必ず通す。
+  3. CI（GitHub Actions）— PRごとに `npm run verify` を実行。`main`のルールセットでCI（ジョブ名`verify`）の
+     合格をマージ条件にする。
+- **E2E（Playwright、`e2e/`）** は `npm run test:e2e`。Turnstileのテスト用キーでビルドしたdistを
+  `wrangler dev` + 空のローカルD1で配信し、`/api/*` まで通して試す（`playwright.config.ts`）。
+  - テストはCMSのコンテンツに依存させず「性質」を確かめる（例: 表示中の公演はすべて今日以降）。
+    玉置がCMSで記事を変えてもE2Eが落ちないようにするため。
+  - 機能を足したら、その機能のE2Eも足す。
+  - IPごとの挙動（カウンター・レート制限）はテストごとに `useUniqueIp`（`e2e/helpers.ts`）で別IPにする。
 - **ルールセットのadmin bypassはCMSのため。** Sveltia CMSはkentaのPATで`main`に直接コミットするので、
   ルールセットはRepository adminを例外にしている。コンテンツ更新はCIを通らずに`main`へ入るが、ビルドが
   失敗すればCloudflareはデプロイしないので公開中のサイトは前の版のまま残る。CMSをPR方式（editorial workflow）
