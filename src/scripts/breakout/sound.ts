@@ -13,7 +13,7 @@ export class BreakoutSound {
   /** ユーザー操作のハンドラ内で呼ぶこと（自動再生制限の回避）。 */
   ensureReady(): void {
     if (!this.ctx) {
-      const AudioCtx = window.AudioContext ?? (window as any).webkitAudioContext;
+      const AudioCtx = window.AudioContext ?? (window as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
       if (!AudioCtx) return;
       this.ctx = new AudioCtx();
     }
