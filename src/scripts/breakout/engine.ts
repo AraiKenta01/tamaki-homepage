@@ -326,12 +326,28 @@ export class BreakoutEngine {
           continue;
         }
         if (ch === "#") {
-          bricks.push({ x, y, width: brickWidth, height: BRICK_HEIGHT, hp: 1, maxHp: 1, unbreakable: true });
+          bricks.push({
+            x,
+            y,
+            width: brickWidth,
+            height: BRICK_HEIGHT,
+            hp: 1,
+            maxHp: 1,
+            unbreakable: true,
+          });
           continue;
         }
         const baseHp = ch === "2" ? 2 : 1;
         const hp = Math.min(MAX_BRICK_HP, baseHp + extraHp);
-        bricks.push({ x, y, width: brickWidth, height: BRICK_HEIGHT, hp, maxHp: hp, unbreakable: false });
+        bricks.push({
+          x,
+          y,
+          width: brickWidth,
+          height: BRICK_HEIGHT,
+          hp,
+          maxHp: hp,
+          unbreakable: false,
+        });
       }
     });
 
@@ -341,7 +357,15 @@ export class BreakoutEngine {
       const { row, col } = emptyCells.splice(idx, 1)[0];
       const x = BRICK_GAP + col * (brickWidth + BRICK_GAP);
       const y = PATTERN_ROWS_AREA_TOP + BRICK_GAP + row * (BRICK_HEIGHT + BRICK_GAP);
-      bricks.push({ x, y, width: brickWidth, height: BRICK_HEIGHT, hp: 1, maxHp: 1, unbreakable: true });
+      bricks.push({
+        x,
+        y,
+        width: brickWidth,
+        height: BRICK_HEIGHT,
+        hp: 1,
+        maxHp: 1,
+        unbreakable: true,
+      });
     }
 
     return bricks;

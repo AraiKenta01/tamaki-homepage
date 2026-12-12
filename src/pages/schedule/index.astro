@@ -18,26 +18,24 @@ const formatDate = (d: Date) =>
 ---
 
 <BaseLayout title="スケジュール">
-  {
-    upcoming.length === 0 ? (
+  {upcoming.length === 0 ? (
+    <div class="box">
+      <p>現在、公開予定のスケジュールはありません。</p>
+    </div>
+  ) : (
+    upcoming.map((entry) => (
       <div class="box">
-        <p>現在、公開予定のスケジュールはありません。</p>
-      </div>
-    ) : (
-      upcoming.map((entry) => (
-        <div class="box">
+        <p>
+          <strong>{formatDate(entry.data.date)}</strong> — {entry.data.venue}
+        </p>
+        <p>{entry.data.title}</p>
+        {entry.data.note && <p class="schedule-note">{entry.data.note}</p>}
+        {entry.data.url && (
           <p>
-            <strong>{formatDate(entry.data.date)}</strong> — {entry.data.venue}
+            <a href={entry.data.url}>詳細・チケット情報</a>
           </p>
-          <p>{entry.data.title}</p>
-          {entry.data.note && <p class="schedule-note">{entry.data.note}</p>}
-          {entry.data.url && (
-            <p>
-              <a href={entry.data.url}>詳細・チケット情報</a>
-            </p>
-          )}
-        </div>
-      ))
-    )
-  }
+        )}
+      </div>
+    ))
+  )}
 </BaseLayout>

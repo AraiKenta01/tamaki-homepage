@@ -19,8 +19,9 @@
   --header-fg: #f5f2e9;
   --accent: #8b0000;
 
-  --font-body: "MS Pゴシック", "MS PGothic", Osaka, "ヒラギノ角ゴ Pro W3",
-    "Hiragino Kaku Gothic Pro", "メイリオ", Meiryo, sans-serif;
+  --font-body:
+    "MS Pゴシック", "MS PGothic", Osaka, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro",
+    "メイリオ", Meiryo, sans-serif;
 }
 
 * {
