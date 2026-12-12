@@ -14,8 +14,11 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "verify": "npm run types && npm run format:check && npm run lint && npm run check && npm run build",
-    "astro": "astro"
+    "verify": "npm run types && npm run format:check && npm run lint && npm run check && npm run build && npm run test:e2e",
+    "astro": "astro",
+    "e2e:build": "PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA astro build",
+    "e2e:serve": "rm -rf .wrangler/e2e && wrangler d1 migrations apply DB --local --persist-to .wrangler/e2e && wrangler dev --port 8788 --persist-to .wrangler/e2e --var TURNSTILE_SECRET_KEY:1x0000000000000000000000000000000AA",
+    "test:e2e": "npm run e2e:build && playwright test"
   },
   "dependencies": {
     "astro": "^7.3.3"
@@ -26,6 +29,8 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^22.20.8",
     "eslint": "^10.17.0",
     "eslint-plugin-astro": "^3.2.3",
     "globals": "^17.15.0",

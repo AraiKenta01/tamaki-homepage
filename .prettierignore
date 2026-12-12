@@ -7,3 +7,5 @@ worker-configuration.d.ts
 public/admin/
 # CMSが書き出すファイル。CMSの保存のたびに書式が変わるため対象外
 src/content/
+test-results/
+playwright-report/
