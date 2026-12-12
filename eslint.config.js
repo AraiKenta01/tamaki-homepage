@@ -11,4 +11,9 @@ export default tseslint.config(
   {
     languageOptions: { globals: { ...globals.browser } },
   },
+  {
+    // Node.jsで動くファイル（設定ファイル・Claude Codeのhooks）
+    files: ["*.{js,mjs,ts}", ".claude/**/*.mjs"],
+    languageOptions: { globals: { ...globals.node } },
+  },
 );
