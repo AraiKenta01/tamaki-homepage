@@ -5,18 +5,38 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 <BaseLayout title="ブロック崩し">
   <div class="box">
     <p>
-      矢印キー（またはA/D）でパドルを操作、あるいはマウス／タッチで操作<br />
+      矢印キー（またはA/D）でパドルを操作、あるいはマウス／タッチで操作
+      <br />
     </p>
   </div>
 
   <div class="box breakout-hud">
-    <span>スコア: <strong id="breakout-score">0</strong></span>
-    <span>ステージ: <strong id="breakout-stage">1</strong></span>
-    <span>残機: <strong id="breakout-lives">3</strong></span>
-    <span>ハイスコア: <strong id="breakout-highscore">0</strong></span>
-    <span>状態: <strong id="breakout-state">スタート待ち</strong></span>
-    <button id="breakout-pause-button" type="button">スタート／再開</button>
-    <a id="breakout-tweet-link" class="breakout-tweet-link" href="#" target="_blank" rel="noopener noreferrer" hidden>
+    <span>
+      スコア: <strong id="breakout-score">0</strong>
+    </span>
+    <span>
+      ステージ: <strong id="breakout-stage">1</strong>
+    </span>
+    <span>
+      残機: <strong id="breakout-lives">3</strong>
+    </span>
+    <span>
+      ハイスコア: <strong id="breakout-highscore">0</strong>
+    </span>
+    <span>
+      状態: <strong id="breakout-state">スタート待ち</strong>
+    </span>
+    <button id="breakout-pause-button" type="button">
+      スタート／再開
+    </button>
+    <a
+      id="breakout-tweet-link"
+      class="breakout-tweet-link"
+      href="#"
+      target="_blank"
+      rel="noopener noreferrer"
+      hidden
+    >
       Xでスコアをシェア
     </a>
   </div>

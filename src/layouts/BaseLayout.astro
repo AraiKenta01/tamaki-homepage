@@ -34,13 +34,11 @@ const navItems = [
 
       <nav class="site-nav" aria-label="サイト内ナビゲーション">
         <ul>
-          {
-            navItems.map((item) => (
-              <li>
-                <a href={item.href}>{item.label}</a>
-              </li>
-            ))
-          }
+          {navItems.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))}
         </ul>
       </nav>
 

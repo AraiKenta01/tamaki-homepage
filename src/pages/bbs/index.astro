@@ -15,14 +15,22 @@ if (import.meta.env.DEV && !turnstileSiteKey) {
 
   <div class="box">
     <p>
-      誰でも書き込めます。投稿は削除せずすべて保存され、<a href="/bbs/log/">過去ログ</a>として公開され続けます。
+      誰でも書き込めます。投稿は削除せずすべて保存され、<a href="/bbs/log/">過去ログ</a>
+      として公開され続けます。
     </p>
   </div>
 
   <form id="bbs-form" class="box bbs-form">
     <div class="bbs-form-row">
       <label for="bbs-name">名前</label>
-      <input id="bbs-name" name="name" type="text" maxlength="30" placeholder="名無しさん" autocomplete="off" />
+      <input
+        id="bbs-name"
+        name="name"
+        type="text"
+        maxlength="30"
+        placeholder="名無しさん"
+        autocomplete="off"
+      />
     </div>
     <div class="bbs-form-row">
       <label for="bbs-body">本文</label>
@@ -37,7 +45,9 @@ if (import.meta.env.DEV && !turnstileSiteKey) {
   <div id="bbs-latest-list"></div>
 
   <div class="box">
-    <p><a href="/bbs/log/">過去ログを見る →</a></p>
+    <p>
+      <a href="/bbs/log/">過去ログを見る →</a>
+    </p>
   </div>
 </BaseLayout>
 

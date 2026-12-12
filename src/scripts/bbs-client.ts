@@ -51,7 +51,7 @@ export function renderPosts(container: HTMLElement, posts: BbsPost[]): void {
     const time = document.createElement("time");
     time.dateTime = post.createdAt;
     time.textContent = formatDate(post.createdAt);
-    meta.append(number, ` ${post.name}　`, time);
+    meta.append(number, ` ${post.name}\u3000`, time);
 
     const body = document.createElement("p");
     body.className = "bbs-post-body";

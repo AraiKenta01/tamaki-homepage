@@ -1,6 +1,6 @@
 # 玉置優里ホームページ — プロジェクト設計方針
 
-このファイルはCLAUDE.mdからシンボリックリンクされている。git worktreeで機能ごとに並行実装するため、
+このファイルはCLAUDE.mdからシンボリックリンクされている。Orcaのworktreeで機能ごとに並行実装するため、
 各セッションが最初にこれを読むことで、既に決まっている設計判断を再確認・再議論せずに実装へ進めること。
 
 ## 何を作っているか
@@ -71,15 +71,26 @@
 - `/public` — 静的アセット（`/public/admin`にSveltia CMS）
 - `/migrations` — Cloudflare D1のSQLマイグレーション
 
-初回のみ: `npx wrangler types` を実行して `worker-configuration.d.ts`（gitignore対象、CIでも自動生成）を
-ローカルに生成しないと、`env.DB` 等の型が解決されない。
+`worker-configuration.d.ts`（`env.DB` 等の型、gitignore対象）は `npm run types` で生成する。
+Orcaのsetup（`npm ci && npx wrangler types`）とCIでは自動で生成される。
 
 ## 開発フロー
 
-- 機能単位でgit worktree + `feature/<name>` ブランチを作成 → 実装 → PRで`main`にマージ → worktree削除。
-- `main`は常にデプロイ可能な状態を維持する。
-- CIはGitHub Actionsで最小限（Astroビルド確認 + 軽量Lintのみ）。E2Eテストなど厚いCIは導入しない
-  （CI自体がメンテナンス対象になるのを避けるため）。
+- **worktreeは必ずOrca経由で作る**（`orca worktree create --repo path:<このリポジトリ> --name <name>`、
+  またはOrcaの画面）。置き場所は `~/orca/workspaces/tamaki-homepage/<name>`、ブランチ名はOrcaの既定の
+  `AraiKenta01/<name>`。`git worktree add` で作ったworktreeはOrcaに表示されない（外部worktreeは非表示設定）。
+- 実装 → `npm run verify` が通る → PRで`main`にマージ → Orcaでworktreeを削除。
+- `main`は常にデプロイ可能な状態を維持する。`main`には直接pushせず、必ずPRを通す
+  （`.claude/settings.json` でdeny済み）。
+- **公開サイトなので品質を優先する。** 検証は3層:
+  1. Claude Code hooks（`.claude/settings.json`）— 編集したファイルにPrettier、終了時に変更があれば `npm run check`。
+  2. `npm run verify` — 型生成・format・lint・型チェック・ビルド。PRを出す前に必ず通す。
+  3. CI（GitHub Actions）— PRごとに `npm run verify` を実行。`main`のルールセットでCI合格をマージ条件にする。
+- **ルールセットのadmin bypassはCMSのため。** Sveltia CMSはkentaのPATで`main`に直接コミットするので、
+  ルールセットはRepository adminを例外にしている。コンテンツ更新はCIを通らずに`main`へ入るが、ビルドが
+  失敗すればCloudflareはデプロイしないので公開中のサイトは前の版のまま残る。CMSをPR方式（editorial workflow）
+  にすると玉置に「公開」操作が増えるため採用しない。
+- `src/content/` はCMSが書き出すのでPrettierの対象外。CMSの保存で書式が変わってもCIを落とさないため。
 - GitHub Dependabotのセキュリティアラートを有効化し、Critical/Highのみ自動Issue化。通知は開発者のみに届き、
   玉置には届かない。
 

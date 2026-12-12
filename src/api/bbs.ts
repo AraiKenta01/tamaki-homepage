@@ -21,11 +21,7 @@ function containsNgWord(text: string): boolean {
   return NG_WORDS.some((word) => lower.includes(word.toLowerCase()));
 }
 
-async function verifyTurnstile(
-  token: string,
-  secret: string,
-  ip: string | null,
-): Promise<boolean> {
+async function verifyTurnstile(token: string, secret: string, ip: string | null): Promise<boolean> {
   if (!token) return false;
 
   const body = new URLSearchParams();

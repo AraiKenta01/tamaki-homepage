@@ -19,12 +19,7 @@ export const PATTERN_COLS = 14;
 export type StagePattern = readonly string[];
 
 // 定番の四角い配置（1周目・基準形）
-const GRID: StagePattern = [
-  "22222222222222",
-  "22222222222222",
-  "11111111111111",
-  "11111111111111",
-];
+const GRID: StagePattern = ["22222222222222", "22222222222222", "11111111111111", "11111111111111"];
 
 // 丸型
 const CIRCLE: StagePattern = [

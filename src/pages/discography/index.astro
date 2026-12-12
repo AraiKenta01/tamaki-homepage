@@ -17,29 +17,23 @@ const TYPE_LABEL: Record<string, string> = {
 ---
 
 <BaseLayout title="ディスコグラフィー">
-  {
-    all.length === 0 ? (
-      <div class="box">
-        <p>近日公開予定です。</p>
-      </div>
-    ) : (
-      all.map((entry) => (
-        <a class="box discography-list-item" href={`/discography/${entry.id}/`}>
-          {entry.data.coverImage && (
-            <img
-              class="discography-thumb"
-              src={entry.data.coverImage}
-              alt={entry.data.title}
-            />
-          )}
-          <div>
-            <p class="discography-list-title">{entry.data.title}</p>
-            <p class="discography-list-meta">
-              {TYPE_LABEL[entry.data.type]} ／ {formatDate(entry.data.releaseDate)}
-            </p>
-          </div>
-        </a>
-      ))
-    )
-  }
+  {all.length === 0 ? (
+    <div class="box">
+      <p>近日公開予定です。</p>
+    </div>
+  ) : (
+    all.map((entry) => (
+      <a class="box discography-list-item" href={`/discography/${entry.id}/`}>
+        {entry.data.coverImage && (
+          <img class="discography-thumb" src={entry.data.coverImage} alt={entry.data.title} />
+        )}
+        <div>
+          <p class="discography-list-title">{entry.data.title}</p>
+          <p class="discography-list-meta">
+            {TYPE_LABEL[entry.data.type]} ／ {formatDate(entry.data.releaseDate)}
+          </p>
+        </div>
+      </a>
+    ))
+  )}
 </BaseLayout>
