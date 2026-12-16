@@ -21,7 +21,7 @@
     "test:e2e": "npm run e2e:build && playwright test"
   },
   "dependencies": {
-    "astro": "^7.3.3"
+    "astro": "^7.4.7"
   },
   "allowScripts": {
     "esbuild": true
