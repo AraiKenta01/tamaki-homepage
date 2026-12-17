@@ -1,9 +1,9 @@
-import { mkdirSync, rmSync } from "node:fs";
+import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { test } from "@playwright/test";
 import { PAGES, TURNSTILE_TEST_TOKEN, uniqueIp, useUniqueIp } from "../e2e/helpers";
 
 // 出力先: screenshots/<desktop|mobile>/<ページ名>.png（gitignore対象）
-// ブロック崩しはプレイ中の連続コマ（breakout-frame-1..8.png、50ms間隔）も撮り、動きの粗さを見られるようにする。
+// ブロック崩しはプレイ中の連続コマ（breakout-frame-01..12.png、描画1回ごと≒1/60秒間隔）も撮り、動きの粗さを見られるようにする。
 const OUT = "screenshots";
 
 const fileName = (path: string) =>
@@ -63,9 +63,23 @@ test("撮影 ディスコグラフィーの詳細ページ（一覧の先頭）"
 test("撮影 ブロック崩しのプレイ中の連続コマ", async ({ page }, testInfo) => {
   await page.goto("/breakout/");
   await page.locator("#breakout-pause-button").click();
-  const canvas = page.locator("#breakout-canvas");
-  for (let i = 1; i <= 8; i++) {
-    await canvas.screenshot({ path: `${OUT}/${testInfo.project.name}/breakout-frame-${i}.png` });
-    await page.waitForTimeout(50);
-  }
+  await page.waitForTimeout(300);
+  // ブラウザが画面を描き直すたび（約60回/秒）にキャンバスを記録する。スクショを撮る間隔に左右されないので、
+  // 滑らかな動き（毎コマ違う）とカクカクの動き（同じコマが続いてから跳ぶ）を見分けられる。
+  const frames = await page
+    .locator("#breakout-canvas")
+    .evaluate(async (canvas: HTMLCanvasElement) => {
+      const urls: string[] = [];
+      for (let i = 0; i < 12; i++) {
+        await new Promise((resolve) => requestAnimationFrame(resolve));
+        urls.push(canvas.toDataURL("image/png"));
+      }
+      return urls;
+    });
+  frames.forEach((url, i) => {
+    writeFileSync(
+      `${OUT}/${testInfo.project.name}/breakout-frame-${String(i + 1).padStart(2, "0")}.png`,
+      Buffer.from(url.split(",")[1], "base64"),
+    );
+  });
 });
