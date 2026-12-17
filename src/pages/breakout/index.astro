@@ -26,23 +26,29 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
     <span>
       状態: <strong id="breakout-state">スタート待ち</strong>
     </span>
-    <button id="breakout-pause-button" type="button">
-      スタート／再開
-    </button>
-    <a
-      id="breakout-tweet-link"
-      class="breakout-tweet-link"
-      href="#"
-      target="_blank"
-      rel="noopener noreferrer"
-      hidden
-    >
-      Xでスコアをシェア
-    </a>
   </div>
 
   <div class="box breakout-stage">
-    <canvas id="breakout-canvas" width="480" height="360"></canvas>
+    <div class="breakout-applet">
+      <div class="breakout-screen">
+        <canvas id="breakout-canvas" width="160" height="120"></canvas>
+      </div>
+      <div class="breakout-controls">
+        <button id="breakout-pause-button" type="button">
+          スタート／再開
+        </button>
+        <a
+          id="breakout-tweet-link"
+          class="breakout-tweet-link"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          hidden
+        >
+          Xでスコアをシェア
+        </a>
+      </div>
+    </div>
   </div>
 </BaseLayout>
 
@@ -55,52 +61,64 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
     font-size: 0.9em;
   }
 
-  #breakout-pause-button {
-    font-family: inherit;
-    font-size: 1em;
-    padding: 0.3em 1.2em;
-    border: 2px outset var(--win-light);
-    background: var(--win-face);
-  }
-
-  .breakout-tweet-link {
-    font-family: inherit;
-    font-size: 0.95em;
-    padding: 0.3em 1em;
-    border: 2px outset var(--win-light);
-    background: #1a8cd8;
-    color: #fff;
-    text-decoration: none;
-  }
-  .breakout-tweet-link:visited {
-    color: #fff;
-  }
-
-  .capsule-legend {
-    font-weight: bold;
-  }
-  .capsule-legend-multi {
-    color: #4ade80;
-  }
-  .capsule-legend-wide {
-    color: #38bdf8;
-  }
-  .capsule-legend-pierce {
-    color: #f97316;
-  }
-
   .breakout-stage {
     display: flex;
     justify-content: center;
-    padding: 0.6em;
+    padding: 4px;
+  }
+
+  /* Javaアプレット風の、灰色の太い立体枠 */
+  .breakout-applet {
+    width: 100%;
+    max-width: 506px;
+    background: var(--win-face);
+    border: 6px outset var(--win-face);
+    padding: 4px;
+  }
+
+  .breakout-screen {
+    border: 3px inset var(--win-face);
   }
 
   #breakout-canvas {
-    max-width: 100%;
+    display: block;
+    width: 100%;
     height: auto;
-    background: #0f0f23;
-    border: 2px solid var(--win-shadow);
+    aspect-ratio: 4 / 3;
+    background: #000000;
+    image-rendering: pixelated;
     touch-action: none;
+  }
+
+  .breakout-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+    padding-top: 4px;
+  }
+
+  #breakout-pause-button,
+  .breakout-tweet-link {
+    font-family: inherit;
+    font-size: 0.95em;
+    padding: 3px 16px;
+    border: 3px outset var(--win-face);
+    background: var(--win-face);
+    color: #000000;
+    text-decoration: none;
+  }
+  #breakout-pause-button:active,
+  .breakout-tweet-link:active {
+    border-style: inset;
+  }
+  .breakout-tweet-link[hidden] {
+    display: none;
+  }
+  .breakout-tweet-link:visited,
+  .breakout-tweet-link:hover,
+  .breakout-tweet-link:focus {
+    color: #000000;
   }
 </style>
 
