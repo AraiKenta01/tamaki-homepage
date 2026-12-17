@@ -97,6 +97,16 @@ Orcaのsetup（`npm ci && npx wrangler types`）とCIでは自動で生成され
   ルールセットはRepository adminを例外にしている。コンテンツ更新はCIを通らずに`main`へ入るが、ビルドが
   失敗すればCloudflareはデプロイしないので公開中のサイトは前の版のまま残る。CMSをPR方式（editorial workflow）
   にすると玉置に「公開」操作が増えるため採用しない。
+- **見た目を変えたら、PRを出す前に平成の質感レビューを通す。** 対象は `src/styles/`・`src/pages/`・
+  `src/layouts/`・`src/components/`・`src/scripts/breakout/`・`public/` の画像を変えたPR。
+  1. `npm run screenshots`（全ページをdesktop/mobileで撮影、ブロック崩しは連続コマも。出力は `screenshots/`）
+  2. `heisei-reviewer` サブエージェントに判定させる。実装の説明は渡さない（スクショと基準だけで判定させるため）。
+  3. 必須の指摘がなくなるまで直して1〜2を繰り返す（最大3往復）。3往復で残った指摘はPR本文に書いて判断をkentaに委ねる。
+  4. PR本文にレビューの往復（指摘と対応）を載せる。kentaはCloudflareのプレビューURLで実物を見てマージする。
+  - 判断基準は `docs/heisei-style.md` だけに置く。kentaから見た目の指摘をもらったら、その「指摘の蓄積」に
+    なぜダメかと一緒に追記する。
+  - レビューはローカルのClaude Codeだけで動かす。CIに入れるとAnthropic APIの従量課金が発生し
+    「コストはドメイン代以外無料」に反するため。
 - `src/content/` はCMSが書き出すのでPrettierの対象外。CMSの保存で書式が変わってもCIを落とさないため。
 - GitHub Dependabotのセキュリティアラートを有効化し、Critical/Highのみ自動Issue化。通知は開発者のみに届き、
   玉置には届かない。
