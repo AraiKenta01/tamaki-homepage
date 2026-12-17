@@ -9,7 +9,7 @@ interface BbsPostRow {
 
 const PER_PAGE = 20;
 const MAX_NAME_LENGTH = 30;
-const MAX_BODY_LENGTH = 1000;
+const MAX_BODY_LENGTH = 4000;
 const DEFAULT_NAME = "名無しさん";
 
 // 承認制モデレーションを前提にしないための最低限の自動防御。完璧な検知は狙わず、
@@ -101,7 +101,8 @@ export async function handleBbsPostsPost(request: Request, env: Env): Promise<Re
   }
 
   const name = (payload.name ?? "").trim().slice(0, MAX_NAME_LENGTH) || DEFAULT_NAME;
-  const body = (payload.body ?? "").trim();
+  // AAは行頭の空白（1行目を含む）で形ができているので、削るのは末尾の空白だけにする。
+  const body = (payload.body ?? "").replace(/\r\n?/g, "\n").trimEnd();
 
   if (!body) {
     return jsonResponse({ success: false, error: "empty_body" }, 400);

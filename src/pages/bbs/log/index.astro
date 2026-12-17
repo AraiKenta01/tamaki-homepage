@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
+import "../_bbs.css";
 ---
 
 <BaseLayout title="過去ログ">
@@ -62,3 +63,10 @@ import BaseLayout from "../../../layouts/BaseLayout.astro";
 
   load();
 </script>
+
+<style is:global>
+  /* 過去ログの大見出しは、掲示板（青）と違う原色にする */
+  .site-main h2.page-title {
+    color: #ff00ff;
+  }
+</style>

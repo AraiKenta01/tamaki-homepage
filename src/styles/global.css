@@ -282,64 +282,6 @@ a.discography-list-item {
   text-align: center;
 }
 
-/* 掲示板 */
-.bbs-section-title {
-  color: var(--green);
-}
-
-.bbs-form-row {
-  margin: 0 0 0.6em;
-}
-.bbs-form-row label {
-  display: inline-block;
-  min-width: 4em;
-  margin-right: 0.4em;
-}
-.bbs-form-row input,
-.bbs-form-row textarea {
-  font-family: inherit;
-  font-size: 1em;
-  width: 100%;
-  max-width: 30em;
-  border: 2px inset var(--win-shadow);
-  padding: 0.3em;
-  box-sizing: border-box;
-}
-.bbs-form .cf-turnstile {
-  margin: 0.6em 0;
-}
-.bbs-form button {
-  font-family: inherit;
-  font-size: 1em;
-  padding: 0.3em 1.2em;
-  border: 2px outset var(--win-shadow);
-  background: var(--win-face);
-}
-.bbs-form-message {
-  min-height: 1.4em;
-  color: var(--red);
-  margin: 0.6em 0 0;
-}
-
-.bbs-post-meta {
-  margin: 0 0 0.3em;
-  font-size: 0.85em;
-  color: var(--green);
-}
-.bbs-post-meta strong {
-  color: var(--red);
-}
-.bbs-post-body {
-  margin: 0;
-  white-space: pre-wrap;
-  word-break: break-word;
-}
-
-.bbs-pagination {
-  text-align: center;
-  margin: 1em 0;
-}
-
 /* フッター */
 .site-footer {
   text-align: center;
