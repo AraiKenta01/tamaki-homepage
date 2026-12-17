@@ -17,7 +17,7 @@
     "verify": "npm run types && npm run format:check && npm run lint && npm run check && npm run build && npm run test:e2e",
     "astro": "astro",
     "e2e:build": "PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA astro build",
-    "e2e:serve": "rm -rf .wrangler/e2e && wrangler d1 migrations apply DB --local --persist-to .wrangler/e2e && wrangler dev --port 8788 --persist-to .wrangler/e2e --var TURNSTILE_SECRET_KEY:1x0000000000000000000000000000000AA",
+    "e2e:serve": "rm -rf .wrangler/e2e && wrangler d1 migrations apply DB --local --persist-to .wrangler/e2e && wrangler dev --port ${E2E_PORT:-8788} --persist-to .wrangler/e2e --var TURNSTILE_SECRET_KEY:1x0000000000000000000000000000000AA",
     "test:e2e": "npm run e2e:build && playwright test",
     "screenshots": "npm run e2e:build && playwright test -c playwright.screenshots.config.ts"
   },

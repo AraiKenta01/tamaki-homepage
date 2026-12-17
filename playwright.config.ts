@@ -1,7 +1,8 @@
 /// <reference types="node" />
 import { defineConfig, devices } from "@playwright/test";
 
-const PORT = 8788;
+// 複数のworktreeで同時にE2Eを動かすときは、E2E_PORTで別のポートを指定する。
+const PORT = Number(process.env.E2E_PORT ?? 8788);
 
 // E2Eは `npm run e2e:build` で作ったdist（Turnstileのテスト用サイトキー入り）を
 // `wrangler dev` + 空のローカルD1で配信し、Workerの /api/* も含めて実際の構成に近い形で試す。
@@ -26,6 +27,6 @@ export default defineConfig({
     url: `http://localhost:${PORT}/`,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
-    env: { WRANGLER_SEND_METRICS: "false" },
+    env: { WRANGLER_SEND_METRICS: "false", E2E_PORT: String(PORT) },
   },
 });
