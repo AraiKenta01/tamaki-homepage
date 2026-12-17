@@ -208,7 +208,7 @@ a.discography-list-item {
 .discography-list-meta {
   margin: 0.2em 0 0;
   font-size: 0.85em;
-  color: var(--green);
+  color: inherit;
 }
 
 /* ディスコグラフィー詳細 */
