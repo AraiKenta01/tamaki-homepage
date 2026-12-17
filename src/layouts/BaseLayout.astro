@@ -1,12 +1,13 @@
 ---
 import "../styles/global.css";
-import HitCounter from "../components/HitCounter.astro";
 
 interface Props {
   title: string;
+  /** ページ名の大見出し。省略するとtitleと同じ（詳細ページなどで一覧の名前を出したいときに使う） */
+  heading?: string;
 }
 
-const { title } = Astro.props;
+const { title, heading = title } = Astro.props;
 
 const navItems = [
   { href: "/", label: "TOP" },
@@ -16,6 +17,16 @@ const navItems = [
   { href: "/breakout/", label: "ブロック崩し" },
   { href: "/contact/", label: "お問い合わせ" },
 ];
+// ページ名の大見出しの色（TOP以外）。当時らしくページごとにばらばらの原色にする
+const pageColors: Record<string, string> = {
+  "/schedule/": "#ff0000",
+  "/discography/": "#008000",
+  "/bbs/": "#0000ff",
+  "/breakout/": "#cc00cc",
+  "/contact/": "#ff6600",
+};
+const section = Astro.url.pathname.match(/^\/[^/]+\//)?.[0] ?? "/";
+const isTop = section === "/";
 ---
 
 <!doctype html>
@@ -31,6 +42,7 @@ const navItems = [
         <h1>玉置優里ホームページ</h1>
         <p class="tagline">ミュージシャン・玉置優里 オフィシャルサイト</p>
       </header>
+      <hr class="rainbow" />
 
       <nav class="site-nav" aria-label="サイト内ナビゲーション">
         <ul>
@@ -41,14 +53,20 @@ const navItems = [
           ))}
         </ul>
       </nav>
+      <hr class="rainbow" />
 
       <main class="site-main">
+        {!isTop && (
+          <h2 class="page-title" style={`--page-color: ${pageColors[section] ?? "#ff0000"}`}>
+            {heading}
+          </h2>
+        )}
         <slot />
       </main>
 
+      <hr class="rainbow" />
       <footer class="site-footer">
-        <p>リンクフリーです。相互リンク募集中。</p>
-        <HitCounter />
+        <p class="since">since 2026</p>
         <p>&copy; 玉置優里ホームページ</p>
       </footer>
     </div>

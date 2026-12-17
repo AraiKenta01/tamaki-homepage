@@ -13,7 +13,7 @@ export default tseslint.config(
   },
   {
     // Node.jsで動くファイル（設定ファイル・Claude Codeのhooks）
-    files: ["*.{js,mjs,ts}", ".claude/**/*.mjs"],
+    files: ["*.{js,mjs,ts}", ".claude/**/*.mjs", "scripts/**/*.mjs"],
     languageOptions: { globals: { ...globals.node } },
   },
 );
