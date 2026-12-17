@@ -15,7 +15,15 @@
       const res = await fetch("/api/counter", { method: "POST" });
       if (!res.ok) throw new Error("counter request failed");
       const data = (await res.json()) as { count: number };
-      el.textContent = String(data.count).padStart(6, "0");
+      // 1桁ずつ7セグの数字画像で表示する（textContentは数字のまま残る）
+      el.replaceChildren(
+        ...[...String(data.count).padStart(6, "0")].map((digit) => {
+          const span = document.createElement("span");
+          span.className = `digit d${digit}`;
+          span.textContent = digit;
+          return span;
+        }),
+      );
     } catch {
       el.textContent = "??????";
     }

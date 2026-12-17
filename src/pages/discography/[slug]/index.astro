@@ -28,7 +28,7 @@ const links = [
 ].filter((link): link is { label: string; url: string } => Boolean(link.url));
 ---
 
-<BaseLayout title={entry.data.title}>
+<BaseLayout title={entry.data.title} heading="ディスコグラフィー">
   <div class="box discography-detail">
     {entry.data.coverImage && (
       <img class="discography-cover" src={entry.data.coverImage} alt={entry.data.title} />
