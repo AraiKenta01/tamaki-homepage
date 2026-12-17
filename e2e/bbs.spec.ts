@@ -1,5 +1,11 @@
 import { expect, test, type APIRequestContext } from "@playwright/test";
-import { TURNSTILE_TEST_TOKEN, uniqueIp, useUniqueIp } from "./helpers";
+import {
+  expectNoHorizontalOverflow,
+  PAGES,
+  TURNSTILE_TEST_TOKEN,
+  uniqueIp,
+  useUniqueIp,
+} from "./helpers";
 
 function post(request: APIRequestContext, data: Record<string, string>, ip = uniqueIp()) {
   return request.post("/api/bbs/posts", {
@@ -26,6 +32,77 @@ test("フォームから書き込むと最新の投稿に表示される", async
   await expect(page.locator("#bbs-latest-list")).toContainText("テスト太郎");
 });
 
+test("AAは1行目を含む全行の行頭の空白を保って表示される", async ({ page }) => {
+  await useUniqueIp(page);
+  await page.goto("/bbs/");
+
+  const body = [
+    "\u3000\u3000∧＿∧",
+    "\u3000（\u3000´∀｀） " + Date.now(),
+    "  （\u3000\u3000\u3000\u3000）",
+    "\u3000｜ ｜\u3000|",
+  ].join("\n");
+  await page.getByLabel("本文").fill(body);
+  await expect(page.locator('input[name="cf-turnstile-response"]')).not.toHaveValue("", {
+    timeout: 15_000,
+  });
+  const response = page.waitForResponse(
+    (res) => res.url().endsWith("/api/bbs/posts") && res.request().method() === "POST",
+  );
+  await page.getByRole("button", { name: "書き込む" }).click();
+  expect((await (await response).json()).post.body).toBe(body);
+
+  const shown = page.locator(".bbs-post-body", { hasText: body.split("\n")[1] });
+  expect(await shown.textContent()).toBe(body);
+  await expect(shown).toHaveCSS("white-space", "pre");
+});
+
+test("本文は4000字まで書き込める", async ({ page, request }) => {
+  const res = await post(request, { body: "あ".repeat(4000) });
+  expect(res.status()).toBe(201);
+  expect((await res.json()).post.body).toHaveLength(4000);
+
+  await useUniqueIp(page);
+  await page.goto("/bbs/");
+  await expect(page.getByLabel("本文")).toHaveAttribute("maxlength", "4000");
+});
+
+test("長い行は投稿の中で横スクロールし、ページは横にはみ出さない", async ({ page, request }) => {
+  expect((await post(request, { body: "━".repeat(300) })).status()).toBe(201);
+
+  await useUniqueIp(page);
+  for (const path of ["/bbs/", "/bbs/log/"]) {
+    await page.goto(path);
+    const body = page.locator(".bbs-post-body").first();
+    await expect(body).toHaveText("━".repeat(300));
+    expect(await body.evaluate((e) => e.scrollWidth > e.clientWidth)).toBe(true);
+    await expectNoHorizontalOverflow(page);
+  }
+});
+
+for (const path of PAGES) {
+  const isBbs = path.startsWith("/bbs/");
+  test(`AA用フォントは${isBbs ? "読み込まれる" : "読み込まれない"}: ${path}`, async ({
+    page,
+    request,
+  }) => {
+    if (isBbs) expect((await post(request, { body: "フォント確認" })).status()).toBe(201);
+    const fonts: string[] = [];
+    page.on("request", (req) => {
+      if (new URL(req.url()).pathname.startsWith("/fonts/")) fonts.push(req.url());
+    });
+    await useUniqueIp(page);
+    await page.goto(path);
+    await page.waitForLoadState("networkidle");
+    await page.evaluate(() => document.fonts.ready);
+    if (isBbs) {
+      await expect.poll(() => fonts).toContainEqual(expect.stringContaining("Saitamaar"));
+    } else {
+      expect(fonts).toEqual([]);
+    }
+  });
+}
+
 test.describe("自動防御で拒否される投稿", () => {
   const cases: { title: string; data: Record<string, string>; status: number; error: string }[] = [
     { title: "NGワード", data: { body: "死ね" }, status: 400, error: "ng_word" },
@@ -37,8 +114,14 @@ test.describe("自動防御で拒否される投稿", () => {
     },
     { title: "空の本文", data: { body: "   " }, status: 400, error: "empty_body" },
     {
+      title: "全角空白と改行だけの本文",
+      data: { body: "\u3000\n \n\u3000" },
+      status: 400,
+      error: "empty_body",
+    },
+    {
       title: "長すぎる本文",
-      data: { body: "あ".repeat(1001) },
+      data: { body: "あ".repeat(4001) },
       status: 400,
       error: "body_too_long",
     },

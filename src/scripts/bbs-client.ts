@@ -39,27 +39,29 @@ export function renderPosts(container: HTMLElement, posts: BbsPost[]): void {
     return;
   }
 
-  for (const post of posts) {
-    // innerHTMLは使わず要素・textContentのみで組み立てる（投稿本文はユーザー入力のため）。
-    const article = document.createElement("article");
-    article.className = "box bbs-post";
+  // 2ch風に、投稿を箱で囲まず「番号 名前 日時」の行と本文をベタに並べる。
+  // innerHTMLは使わず要素・textContentのみで組み立てる（投稿本文はユーザー入力のため）。
+  const thread = document.createElement("dl");
+  thread.className = "bbs-thread";
 
-    const meta = document.createElement("p");
+  for (const post of posts) {
+    const meta = document.createElement("dt");
     meta.className = "bbs-post-meta";
-    const number = document.createElement("strong");
-    number.textContent = `${post.id}`;
+    const name = document.createElement("b");
+    name.className = "bbs-post-name";
+    name.textContent = post.name;
     const time = document.createElement("time");
     time.dateTime = post.createdAt;
     time.textContent = formatDate(post.createdAt);
-    meta.append(number, ` ${post.name}\u3000`, time);
+    meta.append(`${post.id} ：`, name, "：", time);
 
-    const body = document.createElement("p");
+    const body = document.createElement("dd");
     body.className = "bbs-post-body";
     body.textContent = post.body;
 
-    article.append(meta, body);
-    container.append(article);
+    thread.append(meta, body);
   }
+  container.append(thread);
 }
 
 function formatDate(iso: string): string {

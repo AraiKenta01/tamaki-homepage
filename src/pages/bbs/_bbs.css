@@ -1,0 +1,104 @@
+/* 掲示板（/bbs/ と /bbs/log/ でだけ読み込む）。 */
+
+/* AA用のフォント。AAはMS Pゴシックの字幅を前提に描かれている。MS Pゴシックがある環境ではそれを使い、
+   ない環境（Mac・スマホなど）でだけ、字幅が同じSaitamaarをダウンロードする。
+   Saitamaar: SIL OFL 1.1（/fonts/saitamaar/OFL.txt）
+   https://github.com/asciiart-development/SaitamaarFont の
+   fonts/otf/Saitamaar-Regular.otf から、ヒンティングを落としてWOFF2にしたもの（収録文字は全部そのまま）。 */
+@font-face {
+  font-family: "BBS AA";
+  src:
+    local("MS PGothic"),
+    local("MS-PGothic"),
+    local("ＭＳ Ｐゴシック"),
+    url("/fonts/saitamaar/Saitamaar-Regular.woff2") format("woff2");
+  font-display: swap;
+}
+
+/* 2chと同じ 12pt（16px）・行送り18px。字幅が変わる要因（カーニング・合字・スマホの文字拡大）は切る */
+.bbs-post-body,
+.bbs-form .bbs-form-row textarea {
+  font-family: "BBS AA", sans-serif;
+  font-size: 16px;
+  font-weight: normal;
+  line-height: 18px;
+  letter-spacing: 0;
+  font-kerning: none;
+  font-variant-ligatures: none;
+  font-feature-settings: normal;
+  text-spacing-trim: space-all;
+  text-autospace: no-autospace;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.bbs-section-title {
+  color: var(--green);
+}
+
+.bbs-form-row {
+  margin: 0 0 4px;
+}
+.bbs-form-row label {
+  display: block;
+}
+.bbs-form-row input {
+  width: 100%;
+  max-width: 20em;
+}
+.bbs-form-row textarea {
+  display: block;
+  width: 100%;
+  resize: vertical;
+}
+
+/* Turnstileのiframeはインラインなので、行ボックスにすると下に隙間ができる */
+.bbs-form .cf-turnstile {
+  display: flex;
+  margin: 4px 0;
+}
+.bbs-form .cf-turnstile > div {
+  display: flex;
+  flex-direction: column;
+}
+.bbs-form-message {
+  color: var(--red);
+  margin: 0;
+}
+.bbs-form-message:not(:empty) {
+  margin-top: 4px;
+}
+
+.bbs-thread {
+  margin: 4px;
+}
+.bbs-post-meta {
+  font-size: 16px;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}
+.bbs-post-name {
+  color: var(--green);
+}
+/* 長い行は折り返さず（AAが崩れるため）、投稿の中で横スクロールさせる */
+.bbs-post-body {
+  margin: 0 0 18px;
+  padding: 2px 0 2px 16px;
+  white-space: pre;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.bbs-pagination {
+  text-align: center;
+  margin: 1em 0;
+}
+
+@media (max-width: 480px) {
+  .bbs-thread {
+    margin: 4px 2px;
+  }
+  .bbs-post-body {
+    padding-left: 4px;
+  }
+}

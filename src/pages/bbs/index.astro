@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import "./_bbs.css";
 
 const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "";
 
@@ -34,7 +35,7 @@ if (import.meta.env.DEV && !turnstileSiteKey) {
     </div>
     <div class="bbs-form-row">
       <label for="bbs-body">本文</label>
-      <textarea id="bbs-body" name="body" required maxlength="1000" rows="4"></textarea>
+      <textarea id="bbs-body" name="body" required maxlength="4000" rows="10" wrap="off" />
     </div>
     <div class="cf-turnstile" data-sitekey={turnstileSiteKey}></div>
     <button type="submit">書き込む</button>
@@ -89,7 +90,7 @@ if (import.meta.env.DEV && !turnstileSiteKey) {
       case "empty_body":
         return "本文を入力してください。";
       case "body_too_long":
-        return "本文が長すぎます。";
+        return "本文が長すぎます（4000字まで）。";
       default:
         return "投稿に失敗しました。";
     }
