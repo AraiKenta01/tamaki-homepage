@@ -142,13 +142,20 @@ test.describe("自動防御で拒否される投稿", () => {
   }
 
   test("同じIPから1分に6件目はレート制限", async ({ request }) => {
+    // レート制限は60秒ごとの区切りで数え直す。連投の途中で区切りをまたぐと数が0に戻るので、
+    // 「ちょうど6件目」ではなく「最大2区切り分（11件）のうちに拒否され、その前に5件以上通る」で確かめる。
     const ip = uniqueIp();
-    for (let i = 0; i < 5; i++) {
-      expect((await post(request, { body: `連投${i}` }, ip)).status()).toBe(201);
+    const statuses: number[] = [];
+    let limited: Awaited<ReturnType<typeof post>> | undefined;
+    for (let i = 0; i < 11 && !limited; i++) {
+      const res = await post(request, { body: `連投${i}` }, ip);
+      statuses.push(res.status());
+      if (res.status() === 429) limited = res;
     }
-    const res = await post(request, { body: "連投6" }, ip);
-    expect(res.status()).toBe(429);
-    expect(await res.json()).toMatchObject({ error: "rate_limited" });
+    expect(limited, `連投の結果: ${statuses.join(",")}`).toBeDefined();
+    expect(statuses.slice(0, -1).every((status) => status === 201)).toBe(true);
+    expect(statuses.length - 1).toBeGreaterThanOrEqual(5);
+    expect(await limited!.json()).toMatchObject({ error: "rate_limited" });
   });
 });
 
