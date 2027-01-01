@@ -22,7 +22,34 @@ collections:
           - { name: xUrl, label: X (Twitter) URL, widget: string, required: false }
           - { name: tiktokUrl, label: TikTok URL, widget: string, required: false }
           - { name: youtubeUrl, label: YouTube URL, widget: string, required: false }
+          - { name: soundcloudUrl, label: SoundCloud URL, widget: string, required: false }
           - { name: body, label: 本文, widget: markdown }
+
+  - name: works
+    label: お仕事
+    files:
+      - name: main
+        label: お仕事
+        file: src/content/works/main.md
+        fields:
+          - { name: intro, label: 前置き, widget: text, required: false }
+          - name: services
+            label: 仕事の一覧
+            label_singular: 仕事
+            widget: list
+            required: false
+            fields:
+              - { name: name, label: 仕事名, widget: string }
+              - { name: description, label: 説明文, widget: text, required: false }
+              - name: samples
+                label: サンプル（作風がわかる音源・動画）
+                label_singular: サンプル
+                widget: list
+                required: false
+                fields:
+                  - { name: title, label: タイトル, widget: string }
+                  - { name: url, label: URL（SoundCloud・Instagram・YouTubeなど）, widget: string }
+                  - { name: comment, label: 一言, widget: string, required: false }
 
   - name: schedule
     label: スケジュール

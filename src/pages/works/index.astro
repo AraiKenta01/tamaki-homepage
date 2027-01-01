@@ -1,0 +1,104 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+import { linkServiceLabel } from "../../lib/link-service";
+
+const [works] = await getCollection("works");
+const [profile] = await getCollection("profile");
+const email = profile.data.email;
+
+// 仕事名のない項目・URLのないサンプルは、CMSの入力途中とみなして表示しない
+const services = (works?.data.services ?? [])
+  .filter((s) => s.name)
+  .map((s) => ({
+    ...s,
+    samples: s.samples
+      .filter((sample) => sample.url)
+      .map((sample) => ({
+        ...sample,
+        label: linkServiceLabel(sample.url!),
+      })),
+  }));
+
+const moreLinks = [
+  { label: "SoundCloud", url: profile.data.soundcloudUrl },
+  { label: "Instagram", url: profile.data.instagramUrl },
+].filter((link): link is { label: string; url: string } => Boolean(link.url));
+
+const requestItems = [
+  "ご依頼の内容（演奏・レコーディング・アレンジなど）",
+  "日時・場所（レコーディングやアレンジの場合は納期）",
+  "編成・曲数や尺",
+  "ご予算の目安",
+  "参考になる音源（あれば）",
+];
+---
+
+<BaseLayout title="お仕事">
+  {works?.data.intro && (
+    <div class="box">
+      <p>{works.data.intro}</p>
+    </div>
+  )}
+
+  {services.map((service) => (
+    <div class="box works-service">
+      <h3>■ {service.name}</h3>
+      {service.description && <p>{service.description}</p>}
+      {service.samples.length > 0 && (
+        <ul class="works-samples">
+          {service.samples.map((sample) => (
+            <li>
+              <a
+                class="works-sample-link"
+                href={sample.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {sample.title || sample.url}
+              </a>{" "}
+              <span class="works-service-label">[{sample.label}]</span>
+              {sample.comment && <> ― {sample.comment}</>}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  ))}
+
+  {moreLinks.length > 0 && (
+    <div class="box works-more-box">
+      <h3>♪ もっと聴く・見る</h3>
+      <p class="works-more">
+        {moreLinks.map((link, i) => (
+          <>
+            {i > 0 && " ｜ "}
+            <a href={link.url} target="_blank" rel="noopener noreferrer">
+              {link.label}
+            </a>
+          </>
+        ))}
+      </p>
+    </div>
+  )}
+
+  <div class="box works-request" id="request">
+    <h3>✉ ご依頼の方法</h3>
+    <p>料金は、内容・日程に応じてお見積りします。</p>
+    {email ? (
+      <>
+        <p>次のことを書いて、メールでご連絡ください。</p>
+        <ul class="works-request-items">
+          {requestItems.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+        <p class="contact-email">
+          <a href={`mailto:${email}`}>{email}</a>
+        </p>
+      </>
+    ) : (
+      <p>ご依頼の窓口は準備中です。</p>
+    )}
+  </div>
+</BaseLayout>

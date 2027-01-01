@@ -22,6 +22,36 @@ const profile = defineCollection({
     xUrl: z.string().optional(),
     tiktokUrl: z.string().optional(),
     youtubeUrl: z.string().optional(),
+    soundcloudUrl: z.string().optional(),
+  }),
+});
+
+// お仕事: 単一エントリ（src/content/works/main.md）。発注者向けに、できる仕事と作風のサンプルを載せる。
+// サンプルは仕事ごとに入れ子で持つ（どの仕事の例かを別に選ばせないため）。
+// 入力ミスでビルドを止めないよう、profileと同じく形式チェックはせず、欠けた値は表示側で飛ばす。
+const works = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/works" }),
+  schema: z.object({
+    intro: z.string().optional(),
+    services: z
+      .array(
+        z.object({
+          name: z.string().optional(),
+          description: z.string().optional(),
+          samples: z
+            .array(
+              z.object({
+                title: z.string().optional(),
+                url: z.string().optional(),
+                comment: z.string().optional(),
+              }),
+            )
+            .nullish()
+            .transform((v) => v ?? []),
+        }),
+      )
+      .nullish()
+      .transform((v) => v ?? []),
   }),
 });
 
@@ -58,4 +88,4 @@ const discography = defineCollection({
   }),
 });
 
-export const collections = { profile, schedule, discography };
+export const collections = { profile, schedule, discography, works };

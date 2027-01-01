@@ -8,6 +8,7 @@ export const PAGES = [
   "/bbs/",
   "/bbs/log/",
   "/breakout/",
+  "/works/",
   "/contact/",
 ];
 
