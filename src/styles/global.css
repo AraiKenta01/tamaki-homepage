@@ -233,17 +233,29 @@ a.discography-list-item {
   margin: 0 0 6px;
 }
 
+/* 公演ごとの日付は小見出しの役目なので原色で塗る（ページ名の見出しの赤とは違う色） */
+[data-schedule-date] > p:first-child strong {
+  color: var(--blue);
+}
+
 .schedule-note {
   white-space: pre-wrap;
 }
 
-.marquee-note {
-  border: 1px dashed var(--red);
-  color: var(--red);
-  background: #ffffcc;
-  padding: 0.4em 0.8em;
-  font-size: 0.85em;
-  margin: 0 0 6px;
+/* TOPの新着マーキー */
+.top-marquee {
+  border: 2px inset var(--win-shadow);
+  background: #ffff00;
+  color: #800000;
+  font-weight: bold;
+  margin: 0 0 2px;
+  padding: 1px 0;
+}
+.top-marquee-item {
+  margin-right: 3em;
+}
+.top-marquee-static {
+  padding: 0 4px;
 }
 
 /* TOPページのプロフィール */

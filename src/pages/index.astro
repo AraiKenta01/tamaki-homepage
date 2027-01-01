@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import HitCounter from "../components/HitCounter.astro";
+import NewsMarquee from "../components/NewsMarquee.astro";
 import { getCollection, render } from "astro:content";
 
 const [profile] = await getCollection("profile");
@@ -16,6 +17,7 @@ const snsLinks = [
 ---
 
 <BaseLayout title="TOP">
+  <NewsMarquee />
   <HitCounter />
   <div class="box profile-box">
     {profile.data.photo && (
