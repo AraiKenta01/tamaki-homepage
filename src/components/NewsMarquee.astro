@@ -1,0 +1,72 @@
+---
+// TOPで横に流れる新着情報。ディスコグラフィーの最新リリース2件と、直近の公演2件から自動で作る。
+// 玉置はいつもどおり登録するだけで中身が新しくなる（マーキー専用の入力欄は作らない）。
+// 流すものがなければ何も出さない（決まり文句で埋めない）。
+import { getCollection } from "astro:content";
+
+const formatDate = (d: Date) =>
+  `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`;
+// スケジュールのページと同じ形式（YYYY-MM-DD）。ブラウザ側で過ぎた公演を隠すのに使う
+const toDateAttr = (d: Date) => formatDate(d).replaceAll(".", "-");
+
+const releases = (await getCollection("discography"))
+  .sort((a, b) => b.data.releaseDate.valueOf() - a.data.releaseDate.valueOf())
+  .slice(0, 2);
+
+const today = new Date();
+today.setHours(0, 0, 0, 0);
+const shows = (await getCollection("schedule"))
+  .filter((entry) => entry.data.date >= today)
+  .sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf())
+  .slice(0, 2);
+
+const hasItems = releases.length + shows.length > 0;
+---
+
+{hasItems && (
+  <div class="top-marquee" id="news-marquee">
+    <marquee scrollamount="6">
+      {releases.map((entry) => (
+        <span class="top-marquee-item">
+          ♪NEW RELEASE♪ {formatDate(entry.data.releaseDate)}{" "}
+          <a href={`/discography/${entry.id}/`}>『{entry.data.title}』</a>
+        </span>
+      ))}
+      {shows.map((entry) => (
+        <span class="top-marquee-item" data-schedule-date={toDateAttr(entry.data.date)}>
+          ★LIVE★ {formatDate(entry.data.date)} <a href="/schedule/">{entry.data.title}</a> @
+          {entry.data.venue}
+        </span>
+      ))}
+    </marquee>
+  </div>
+)}
+
+<script>
+  const box = document.getElementById("news-marquee");
+  const marquee = box?.querySelector("marquee");
+  if (box && marquee) {
+    // ビルド後に過ぎた公演を、閲覧した日を基準に隠す（スケジュールのページと同じ理由）
+    const now = new Date();
+    const today = [
+      now.getFullYear(),
+      String(now.getMonth() + 1).padStart(2, "0"),
+      String(now.getDate()).padStart(2, "0"),
+    ].join("-");
+    for (const item of box.querySelectorAll<HTMLElement>("[data-schedule-date]")) {
+      item.hidden = (item.dataset.scheduleDate ?? "") < today;
+    }
+    box.hidden = ![...box.querySelectorAll<HTMLElement>(".top-marquee-item")].some(
+      (item) => !item.hidden,
+    );
+
+    // 動きを減らす設定の人には流さない。止めるだけだと文字が枠の外（右端）に残って見えないので、
+    // 流れない普通の行に置き換える
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const line = document.createElement("div");
+      line.className = "top-marquee-static";
+      line.append(...marquee.childNodes);
+      marquee.replaceWith(line);
+    }
+  }
+</script>

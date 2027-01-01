@@ -42,6 +42,8 @@ for (const path of PAGES) {
     await useUniqueIp(page);
     await page.goto(path);
     await page.waitForLoadState("networkidle");
+    // TOPの新着マーキーは右端から流れてくるので、文字が枠に入るまで待つ
+    if (path === "/") await page.waitForTimeout(4000);
     await page.screenshot({
       path: `${OUT}/${testInfo.project.name}/${fileName(path)}.png`,
       fullPage: true,
