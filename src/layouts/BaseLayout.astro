@@ -15,6 +15,7 @@ const navItems = [
   { href: "/discography/", label: "ディスコグラフィー" },
   { href: "/bbs/", label: "掲示板" },
   { href: "/breakout/", label: "ブロック崩し" },
+  { href: "/works/", label: "お仕事" },
   { href: "/contact/", label: "お問い合わせ" },
 ];
 // ページ名の大見出しの色（TOP以外）。当時らしくページごとにばらばらの原色にする
@@ -22,8 +23,9 @@ const pageColors: Record<string, string> = {
   "/schedule/": "#ff0000",
   "/discography/": "#008000",
   "/bbs/": "#0000ff",
-  "/breakout/": "#cc00cc",
-  "/contact/": "#ff6600",
+  "/breakout/": "#808000",
+  "/works/": "#008080",
+  "/contact/": "#800000",
 };
 const section = Astro.url.pathname.match(/^\/[^/]+\//)?.[0] ?? "/";
 const isTop = section === "/";

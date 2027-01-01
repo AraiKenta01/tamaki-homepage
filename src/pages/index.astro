@@ -11,6 +11,7 @@ const snsLinks = [
   { label: "X", url: profile.data.xUrl },
   { label: "TikTok", url: profile.data.tiktokUrl },
   { label: "YouTube", url: profile.data.youtubeUrl },
+  { label: "SoundCloud", url: profile.data.soundcloudUrl },
 ].filter((link): link is { label: string; url: string } => Boolean(link.url));
 ---
 
@@ -37,5 +38,8 @@ const snsLinks = [
         ))}
       </p>
     )}
+    <p class="profile-works">
+      <a href="/works/">★お仕事のご依頼はこちら★</a>
+    </p>
   </div>
 </BaseLayout>

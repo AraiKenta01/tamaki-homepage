@@ -275,6 +275,58 @@ a.discography-list-item {
   margin: 0;
 }
 
+.profile-works {
+  margin: 6px 0 0;
+  font-weight: bold;
+  font-size: 1.1em;
+}
+
+/* お仕事 */
+/* 小見出しは仕事ごとにばらばらの原色で塗る */
+.works-service h3,
+.works-more-box h3,
+.works-request h3 {
+  margin: 2px 0;
+  color: var(--blue);
+}
+.works-service:nth-child(4n + 1) h3 {
+  color: var(--red);
+}
+.works-service:nth-child(4n + 2) h3 {
+  color: var(--green);
+}
+.works-service:nth-child(4n + 3) h3 {
+  color: var(--magenta);
+}
+.works-service p,
+.works-more-box p,
+.works-request p {
+  margin: 0 0 2px;
+}
+.works-more-box h3,
+.works-request h3 {
+  text-align: center;
+}
+.works-more-box h3 {
+  color: var(--green);
+}
+.works-more-box p {
+  text-align: center;
+}
+.works-request h3 {
+  color: var(--red);
+  font-size: 1.3em;
+}
+.works-samples,
+.works-request-items {
+  margin: 2px 0;
+  padding-left: 1.5em;
+}
+.works-service-label {
+  color: var(--green);
+  font-size: 0.9em;
+}
+
 /* お問い合わせ */
 .contact-email {
   font-size: 1.2em;
